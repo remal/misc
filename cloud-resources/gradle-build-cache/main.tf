@@ -53,8 +53,6 @@ resource "ovh_cloud_storage_object_bucket_lifecycle" "lifecycle" {
   ]
 }
 
-# Some OVHcloud US accounts get 403 on user creation via API and console;
-# the account needs user creation unblocked by OVHcloud support first.
 resource "ovh_cloud_project_user" "user" {
   service_name = var.service_name
   description  = var.bucket_name
