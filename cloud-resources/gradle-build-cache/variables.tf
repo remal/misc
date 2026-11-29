@@ -4,12 +4,6 @@ variable "service_name" {
   description = "ID of the OVHcloud public cloud project."
 }
 
-variable "user_id" {
-  type        = string
-  default     = null
-  description = "ID of the manually created OVHcloud user the bucket policy attaches to. If null, no policy is created."
-}
-
 variable "bucket_name" {
   type        = string
   default     = "remal-gradle-build-cache"

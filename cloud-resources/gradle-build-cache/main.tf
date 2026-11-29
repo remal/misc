@@ -53,14 +53,18 @@ resource "ovh_cloud_storage_object_bucket_lifecycle" "lifecycle" {
   ]
 }
 
-# OVHcloud object storage uses arn:aws:s3::: ARNs despite not being AWS.
-# Attaches to a user created manually in the OVHcloud console; US accounts
-# cannot create users through the API (POST /cloud/project/{id}/user -> 403).
-resource "ovh_cloud_project_user_s3_policy" "policy" {
-  count = var.user_id != null ? 1 : 0
-
+# Some OVHcloud US accounts get 403 on user creation via API and console;
+# the account needs user creation unblocked by OVHcloud support first.
+resource "ovh_cloud_project_user" "user" {
   service_name = var.service_name
-  user_id      = var.user_id
+  description  = var.bucket_name
+  role_names   = ["objectstore_operator"]
+}
+
+# OVHcloud object storage uses arn:aws:s3::: ARNs despite not being AWS.
+resource "ovh_cloud_project_user_s3_policy" "policy" {
+  service_name = ovh_cloud_project_user.user.service_name
+  user_id      = ovh_cloud_project_user.user.id
 
   policy = jsonencode({
     Statement = [{
