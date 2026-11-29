@@ -51,11 +51,6 @@ resource "ovh_cloud_project_user" "user" {
   role_names   = ["objectstore_operator"]
 }
 
-resource "ovh_cloud_project_user_s3_credential" "credentials" {
-  service_name = ovh_cloud_project_user.user.service_name
-  user_id      = ovh_cloud_project_user.user.id
-}
-
 # OVHcloud object storage uses arn:aws:s3::: ARNs despite not being AWS.
 resource "ovh_cloud_project_user_s3_policy" "policy" {
   service_name = ovh_cloud_project_user.user.service_name

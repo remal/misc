@@ -15,7 +15,7 @@ module "gradle_build_cache" {
 
 The provider authenticates with the standard OVH API credentials (`OVH_APPLICATION_KEY`, `OVH_APPLICATION_SECRET`, `OVH_CONSUMER_KEY`).
 
-The module also creates an OVHcloud user with the `objectstore_operator` role, S3 credentials, and a policy scoped to read/write this bucket only. The credentials are exported as the `access_key_id` and `secret_access_key` outputs.
+The module also creates an OVHcloud user with the `objectstore_operator` role and a policy scoped to read/write this bucket only. S3 credentials for the user are created manually in the OVHcloud console.
 
 ## Behavior
 
