@@ -4,6 +4,12 @@ variable "service_name" {
   description = "ID of the OVHcloud public cloud project."
 }
 
+variable "user_description" {
+  type        = string
+  default     = "Gradle build cache user"
+  description = "Description of the OVHcloud user that accesses the bucket."
+}
+
 variable "bucket_name" {
   type        = string
   description = "Bucket name. Must be globally unique and DNS-compatible."
