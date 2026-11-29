@@ -11,7 +11,7 @@ terraform {
 
 # OVHcloud S3-compatible buckets are private by default; the provider exposes
 # no public-access-block resource.
-resource "ovh_cloud_storage_object_bucket" "this" {
+resource "ovh_cloud_storage_object_bucket" "bucket" {
   service_name = var.service_name
   name         = var.bucket_name
   region       = var.region
@@ -23,9 +23,9 @@ resource "ovh_cloud_storage_object_bucket" "this" {
   tags = var.tags
 }
 
-resource "ovh_cloud_storage_object_bucket_lifecycle" "this" {
-  service_name = ovh_cloud_storage_object_bucket.this.service_name
-  bucket_id    = ovh_cloud_storage_object_bucket.this.id
+resource "ovh_cloud_storage_object_bucket_lifecycle" "lifecycle" {
+  service_name = ovh_cloud_storage_object_bucket.bucket.service_name
+  bucket_id    = ovh_cloud_storage_object_bucket.bucket.id
 
   rules = [
     {
@@ -45,21 +45,21 @@ resource "ovh_cloud_storage_object_bucket_lifecycle" "this" {
   ]
 }
 
-resource "ovh_cloud_project_user" "this" {
+resource "ovh_cloud_project_user" "user" {
   service_name = var.service_name
   description  = var.user_description
   role_names   = ["objectstore_operator"]
 }
 
-resource "ovh_cloud_project_user_s3_credential" "this" {
-  service_name = ovh_cloud_project_user.this.service_name
-  user_id      = ovh_cloud_project_user.this.id
+resource "ovh_cloud_project_user_s3_credential" "credentials" {
+  service_name = ovh_cloud_project_user.user.service_name
+  user_id      = ovh_cloud_project_user.user.id
 }
 
 # OVHcloud object storage uses arn:aws:s3::: ARNs despite not being AWS.
-resource "ovh_cloud_project_user_s3_policy" "this" {
-  service_name = ovh_cloud_project_user.this.service_name
-  user_id      = ovh_cloud_project_user.this.id
+resource "ovh_cloud_project_user_s3_policy" "policy" {
+  service_name = ovh_cloud_project_user.user.service_name
+  user_id      = ovh_cloud_project_user.user.id
 
   policy = jsonencode({
     Statement = [{
