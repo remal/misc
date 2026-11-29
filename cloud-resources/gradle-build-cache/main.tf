@@ -1,5 +1,16 @@
+terraform {
+  required_version = "~> 1.17"
+
+  required_providers {
+    ovh = {
+      source  = "ovh/ovh"
+      version = "2.26.0"
+    }
+  }
+}
+
 # OVHcloud S3-compatible buckets are private by default; the provider exposes
-# no public-access-block or bucket-policy resource.
+# no public-access-block resource.
 resource "ovh_cloud_storage_object_bucket" "this" {
   service_name = var.service_name
   name         = var.bucket_name
