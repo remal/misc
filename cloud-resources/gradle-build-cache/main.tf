@@ -1,6 +1,11 @@
 terraform {
   required_version = "~> 1.17"
 
+  backend "gcs" {
+    bucket = "remal-misc-terraform-state"
+    prefix = "gradle-build-cache"
+  }
+
   required_providers {
     ovh = {
       source  = "ovh/ovh"
