@@ -1,7 +1,7 @@
 variable "service_name" {
   type        = string
-  default     = null
-  description = "ID of the OVHcloud public cloud project. If null, the provider uses the OVH_CLOUD_PROJECT_SERVICE environment variable."
+  default     = "7b00845eea5e478abf3786ecf1202355"
+  description = "ID of the OVHcloud public cloud project."
 }
 
 variable "bucket_name" {
