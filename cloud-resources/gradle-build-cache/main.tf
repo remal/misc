@@ -12,22 +12,21 @@ resource "ovh_cloud_storage_object_bucket" "this" {
   tags = var.tags
 }
 
-resource "ovh_cloud_project_storage_object_bucket_lifecycle_configuration" "this" {
-  service_name   = ovh_cloud_storage_object_bucket.this.service_name
-  region_name    = ovh_cloud_storage_object_bucket.this.region
-  container_name = ovh_cloud_storage_object_bucket.this.name
+resource "ovh_cloud_storage_object_bucket_lifecycle" "this" {
+  service_name = ovh_cloud_storage_object_bucket.this.service_name
+  bucket_id    = ovh_cloud_storage_object_bucket.this.id
 
   rules = [
     {
       id     = "expire-cache-entries"
-      status = "enabled"
+      status = "ENABLED"
       expiration = {
         days = var.expiration_days
       }
     },
     {
       id     = "abort-incomplete-multipart-uploads"
-      status = "enabled"
+      status = "ENABLED"
       abort_incomplete_multipart_upload = {
         days_after_initiation = var.abort_incomplete_multipart_upload_days
       }
