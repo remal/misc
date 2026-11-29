@@ -16,8 +16,8 @@ variable "bucket_name" {
 
 variable "region" {
   type        = string
-  default     = "GRA"
-  description = "Region identifier where the bucket is created, upper-case (e.g. GRA, SBG, BHS). Changing this recreates the bucket."
+  default     = "US-EAST-VA"
+  description = "Region identifier where the bucket is created, upper-case (e.g. US-EAST-VA, GRA, SBG). Changing this recreates the bucket."
 
   validation {
     condition     = var.region == upper(var.region)

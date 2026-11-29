@@ -10,7 +10,7 @@ module "gradle_build_cache" {
 
   service_name = "<public cloud project ID>" # or set OVH_CLOUD_PROJECT_SERVICE
   bucket_name  = "my-gradle-build-cache"
-  region       = "GRA"
+  region       = "US-EAST-VA"
 }
 ```
 
